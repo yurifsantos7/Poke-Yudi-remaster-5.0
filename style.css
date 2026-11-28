@@ -1,0 +1,1038 @@
+:root {
+    --bg-dark: #07090e;
+    --card-bg: rgba(20, 26, 40, 0.9);
+    --accent: #3b82f6;
+    --accent-glow: rgba(59, 130, 246, 0.5);
+    --gold: #f59e0b;
+    --danger: #ef4444;
+    --success: #10b981;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --border: rgba(255, 255, 255, 0.1);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background: radial-gradient(circle at top, #131b2e 0%, #07090e 100%);
+    color: var(--text-main);
+    font-family: 'Montserrat', sans-serif;
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+    overflow-x: hidden;
+}
+
+#game-wrapper {
+    width: 100%;
+    max-width: 1060px;
+    background: rgba(13, 17, 26, 0.95);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85);
+    overflow: hidden;
+    backdrop-filter: blur(12px);
+    position: relative;
+}
+
+/* Botão de Música integrado ao topo do container (sem sobrepor títulos) */
+.music-toggle-btn {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    z-index: 950;
+    background: rgba(15, 23, 42, 0.92);
+    color: #f8fafc;
+    border: 1px solid rgba(59, 130, 246, 0.5);
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(6px);
+    transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.music-toggle-btn:hover {
+    background: var(--accent);
+    border-color: #93c5fd;
+    transform: translateY(-1px);
+}
+
+.music-toggle-btn.muted {
+    border-color: rgba(239, 68, 68, 0.6);
+    color: #fca5a5;
+}
+
+/* Telas */
+.screen {
+    display: none;
+    padding: 52px 35px 35px 35px;
+    animation: fadeIn 0.4s ease;
+}
+
+.active-screen {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.header-box {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.main-title {
+    font-weight: 900;
+    font-size: 2.2rem;
+    margin: 0;
+    letter-spacing: -1px;
+}
+
+.accent {
+    color: var(--accent);
+    text-shadow: 0 0 20px var(--accent-glow);
+}
+
+.subtitle {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    margin-top: 5px;
+}
+
+/* Barra de Busca na Pokédex */
+.search-bar-wrapper {
+    margin-top: 16px;
+    display: flex;
+    justify-content: center;
+}
+
+.poke-search-input {
+    width: 100%;
+    max-width: 440px;
+    padding: 11px 16px;
+    border-radius: 12px;
+    border: 1px solid rgba(59, 130, 246, 0.4);
+    background: rgba(15, 23, 42, 0.9);
+    color: #fff;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.poke-search-input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 15px var(--accent-glow);
+}
+
+/* Seletor Single / Double na tela de oponentes */
+.format-selector-box {
+    margin-top: 16px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(15, 23, 42, 0.92);
+    border: 1px solid rgba(59, 130, 246, 0.35);
+    padding: 8px 14px;
+    border-radius: 14px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.format-label {
+    font-size: 11px;
+    font-weight: 800;
+    color: #94a3b8;
+    letter-spacing: 0.8px;
+}
+
+.btn-format {
+    background: rgba(30, 41, 59, 0.85);
+    color: #cbd5e1;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 7px 14px;
+    border-radius: 10px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-format:hover {
+    border-color: var(--accent);
+    color: #fff;
+}
+
+.btn-format.active {
+    background: linear-gradient(135deg, #2563eb, #3b82f6);
+    color: #fff;
+    border-color: #93c5fd;
+    box-shadow: 0 0 14px rgba(59, 130, 246, 0.5);
+}
+
+/* Grids de Seleção */
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 14px;
+    max-height: 500px;
+    overflow-y: auto;
+    padding: 10px;
+}
+
+/* 6 colunas no PC para Treinadores e Pokémon */
+#trainer-grid,
+#poke-grid {
+    grid-template-columns: repeat(6, 1fr);
+}
+
+.grid-container::-webkit-scrollbar { width: 6px; }
+.grid-container::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 10px; }
+
+.option-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 15px 10px;
+    text-align: center;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.option-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+    background: rgba(30, 41, 59, 1);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+}
+
+.option-card.selected {
+    border: 2px solid var(--gold);
+    background: linear-gradient(145deg, rgba(245, 158, 11, 0.18), rgba(20, 26, 40, 0.95));
+    box-shadow: 0 0 15px rgba(245, 158, 11, 0.3);
+}
+
+/* Cards Especiais (Torre de Batalha, Boss Rush, Battle Factory) */
+.option-card.tower-card {
+    border: 2px solid #f59e0b;
+    background: linear-gradient(145deg, rgba(245, 158, 11, 0.22), rgba(30, 20, 10, 0.95));
+    box-shadow: 0 0 20px rgba(245, 158, 11, 0.25);
+}
+.option-card.tower-card:hover {
+    border-color: #fbbf24;
+    box-shadow: 0 0 28px rgba(251, 191, 36, 0.5);
+}
+
+.option-card.rush-card {
+    border: 2px solid #e11d48;
+    background: linear-gradient(145deg, rgba(225, 29, 72, 0.22), rgba(35, 12, 20, 0.95));
+    box-shadow: 0 0 20px rgba(225, 29, 72, 0.25);
+}
+.option-card.rush-card:hover {
+    border-color: #fb7185;
+    box-shadow: 0 0 28px rgba(251, 113, 133, 0.5);
+}
+
+.option-card.factory-card {
+    border: 2px solid #06b6d4;
+    background: linear-gradient(145deg, rgba(6, 182, 212, 0.22), rgba(10, 28, 38, 0.95));
+    box-shadow: 0 0 20px rgba(6, 182, 212, 0.25);
+}
+.option-card.factory-card:hover {
+    border-color: #22d3ee;
+    box-shadow: 0 0 28px rgba(34, 211, 238, 0.5);
+}
+
+.option-card img {
+    width: 78px;
+    height: 78px;
+    object-fit: contain;
+    margin-bottom: 6px;
+}
+
+.poke-name {
+    font-weight: 700;
+    font-size: 14px;
+    color: #fff;
+}
+
+.poke-ability {
+    color: #93c5fd;
+    font-size: 11px;
+    font-weight: 600;
+    display: block;
+    margin-top: 2px;
+}
+
+.type-badge {
+    font-size: 9px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 5px;
+    text-transform: uppercase;
+    margin: 4px 2px;
+    display: inline-block;
+    color: #fff;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.6);
+}
+
+.item-select {
+    width: 100%;
+    background: #090d16;
+    color: #e2e8f0;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    padding: 5px;
+    font-size: 11px;
+    margin-top: 6px;
+    cursor: pointer;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.tera-select {
+    border-color: rgba(232, 121, 249, 0.45);
+    color: #f5d0fe;
+}
+
+/* HUD Torre / Boss Rush / Battle Factory */
+.tower-hud {
+    background: linear-gradient(90deg, #b45309, #f59e0b, #b45309);
+    color: #0f172a;
+    font-weight: 900;
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-align: center;
+    padding: 7px 15px;
+    border-radius: 10px;
+    margin-bottom: 12px;
+    box-shadow: 0 4px 15px rgba(245, 158, 11, 0.4);
+}
+
+/* Arena de Batalha & Climas / Terrenos / Trick Room */
+.battle-viewport {
+    position: relative;
+    height: 410px;
+    background: linear-gradient(180deg, #1b2845 0%, #274060 52%, #2d5a27 52.5%, #183a14 100%);
+    border-radius: 20px;
+    overflow: hidden;
+    border: 2px solid #2d3748;
+    box-shadow: inset 0 0 60px rgba(0,0,0,0.7);
+}
+
+.battle-viewport.weather-sandstorm {
+    background: linear-gradient(180deg, #5c4326 0%, #8a6436 52%, #6e4e26 52.5%, #473216 100%);
+}
+.battle-viewport.weather-rain {
+    background: linear-gradient(180deg, #0f172a 0%, #1e3a5f 52%, #173322 52.5%, #0d2115 100%);
+}
+.battle-viewport.weather-sun {
+    background: linear-gradient(180deg, #7c2d12 0%, #c2410c 52%, #3f6212 52.5%, #1a2e05 100%);
+}
+
+/* --- TERRENOS APRIMORADOS --- */
+.battle-viewport::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 47.5%;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.battle-viewport.terrain-electric {
+    border-color: rgba(250, 204, 21, 0.65);
+    box-shadow: inset 0 -45px 85px rgba(250, 204, 21, 0.45), inset 0 0 65px rgba(0, 0, 0, 0.75), 0 0 22px rgba(250, 204, 21, 0.25);
+}
+.battle-viewport.terrain-electric::after {
+    opacity: 1;
+    background:
+        repeating-linear-gradient(90deg, rgba(250, 204, 21, 0.22) 0px, rgba(250, 204, 21, 0.22) 2px, transparent 2px, transparent 36px),
+        repeating-linear-gradient(0deg, rgba(56, 189, 248, 0.18) 0px, rgba(56, 189, 248, 0.18) 2px, transparent 2px, transparent 28px),
+        linear-gradient(180deg, rgba(250, 204, 21, 0.12) 0%, rgba(234, 179, 8, 0.42) 100%);
+    border-top: 2px solid rgba(253, 224, 71, 0.85);
+    box-shadow: 0 -4px 18px rgba(250, 204, 21, 0.65);
+    animation: electric-grid-flow 2.5s linear infinite;
+}
+
+.battle-viewport.terrain-grassy {
+    border-color: rgba(74, 222, 128, 0.65);
+    box-shadow: inset 0 -45px 85px rgba(34, 197, 94, 0.5), inset 0 0 65px rgba(0, 0, 0, 0.75), 0 0 22px rgba(34, 197, 94, 0.25);
+}
+.battle-viewport.terrain-grassy::after {
+    opacity: 1;
+    background:
+        radial-gradient(circle at 20% 35%, rgba(134, 239, 172, 0.35) 0%, transparent 18%),
+        radial-gradient(circle at 55% 65%, rgba(74, 222, 128, 0.35) 0%, transparent 22%),
+        radial-gradient(circle at 82% 30%, rgba(163, 230, 53, 0.32) 0%, transparent 16%),
+        repeating-linear-gradient(-45deg, rgba(34, 197, 94, 0.16) 0px, rgba(34, 197, 94, 0.16) 6px, rgba(22, 163, 74, 0.26) 6px, rgba(22, 163, 74, 0.26) 12px),
+        linear-gradient(180deg, rgba(74, 222, 128, 0.15) 0%, rgba(21, 128, 61, 0.5) 100%);
+    border-top: 2px solid rgba(134, 239, 172, 0.85);
+    box-shadow: 0 -4px 18px rgba(74, 222, 128, 0.6);
+    animation: grassy-breeze 4s ease-in-out infinite alternate;
+}
+
+.battle-viewport.terrain-psychic {
+    border-color: rgba(244, 114, 182, 0.65);
+    box-shadow: inset 0 -45px 85px rgba(236, 72, 153, 0.48), inset 0 0 65px rgba(0, 0, 0, 0.75), 0 0 22px rgba(236, 72, 153, 0.28);
+}
+.battle-viewport.terrain-psychic::after {
+    opacity: 1;
+    background:
+        radial-gradient(ellipse at 50% 45%, rgba(244, 114, 182, 0.38) 0%, rgba(192, 132, 252, 0.22) 45%, transparent 75%),
+        repeating-radial-gradient(circle at 50% 50%, rgba(251, 207, 232, 0.16) 0px, rgba(251, 207, 232, 0.16) 2px, transparent 2px, transparent 22px),
+        linear-gradient(180deg, rgba(236, 72, 153, 0.14) 0%, rgba(131, 24, 67, 0.48) 100%);
+    border-top: 2px solid rgba(249, 168, 212, 0.85);
+    box-shadow: 0 -4px 18px rgba(236, 72, 153, 0.65);
+    animation: psychic-wave 3.2s ease-in-out infinite alternate;
+}
+
+@keyframes electric-grid-flow {
+    0% { background-position: 0 0, 0 0, 0 0; }
+    100% { background-position: 36px 0, 0 28px, 0 0; }
+}
+
+@keyframes grassy-breeze {
+    0% { filter: brightness(0.95) saturate(1.1); }
+    100% { filter: brightness(1.18) saturate(1.35); }
+}
+
+@keyframes psychic-wave {
+    0% { filter: hue-rotate(-10deg) brightness(0.95); }
+    100% { filter: hue-rotate(15deg) brightness(1.2); }
+}
+
+/* --- TRICK ROOM APRIMORADO --- */
+.battle-viewport.trick-room-active {
+    border-color: #c084fc;
+    box-shadow: inset 0 0 75px rgba(168, 85, 247, 0.6), inset 0 0 25px rgba(232, 121, 249, 0.45), 0 0 26px rgba(168, 85, 247, 0.4);
+    animation: trick-room-border 3s ease-in-out infinite alternate;
+}
+
+.battle-viewport.trick-room-active::before {
+    content: "";
+    position: absolute;
+    inset: -20%;
+    pointer-events: none;
+    z-index: 2;
+    background:
+        repeating-linear-gradient(45deg, rgba(192, 132, 252, 0.11) 0px, rgba(192, 132, 252, 0.11) 2px, transparent 2px, transparent 34px),
+        repeating-linear-gradient(-45deg, rgba(244, 114, 182, 0.11) 0px, rgba(244, 114, 182, 0.11) 2px, transparent 2px, transparent 34px),
+        radial-gradient(circle at 50% 50%, transparent 35%, rgba(88, 28, 135, 0.42) 100%);
+    animation: trick-room-dimension 14s linear infinite;
+}
+
+@keyframes trick-room-border {
+    0% {
+        border-color: #a855f7;
+        box-shadow: inset 0 0 65px rgba(168, 85, 247, 0.5), 0 0 20px rgba(168, 85, 247, 0.35);
+    }
+    100% {
+        border-color: #f0abfc;
+        box-shadow: inset 0 0 90px rgba(217, 70, 239, 0.65), 0 0 32px rgba(217, 70, 239, 0.55);
+    }
+}
+
+@keyframes trick-room-dimension {
+    0% { transform: rotate(0deg) scale(1); }
+    50% { transform: rotate(180deg) scale(1.06); }
+    100% { transform: rotate(360deg) scale(1); }
+}
+
+.weather-overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 3;
+}
+
+.battle-viewport.weather-sandstorm .weather-overlay {
+    background-image: radial-gradient(rgba(245, 190, 110, 0.45) 1.5px, transparent 1.5px);
+    background-size: 24px 24px;
+    animation: sandstorm-drift 0.6s linear infinite;
+}
+
+.battle-viewport.weather-rain .weather-overlay {
+    background-image: repeating-linear-gradient(105deg, rgba(147, 197, 253, 0.25) 0px, rgba(147, 197, 253, 0.25) 1px, transparent 1px, transparent 14px);
+    animation: rain-fall 0.35s linear infinite;
+}
+
+.battle-viewport.weather-sun .weather-overlay {
+    background: radial-gradient(circle at 82% 14%, rgba(253, 224, 71, 0.48), transparent 55%);
+    animation: sun-pulse 2.2s ease-in-out infinite alternate;
+}
+
+@keyframes sandstorm-drift {
+    from { background-position: 0 0; }
+    to { background-position: -48px 18px; }
+}
+@keyframes rain-fall {
+    from { background-position: 0 0; }
+    to { background-position: -14px 28px; }
+}
+@keyframes sun-pulse {
+    from { opacity: 0.7; }
+    to { opacity: 1; }
+}
+
+/* Badges de Clima / Terreno / Hazards / Trick Room */
+.field-conditions-hud {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 25;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    width: 94%;
+    pointer-events: none;
+}
+
+.condition-badge {
+    font-size: 10px;
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: 999px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.6);
+    backdrop-filter: blur(4px);
+}
+
+.weather-sandstorm-badge { background: rgba(180, 83, 9, 0.9); color: #fef3c7; border: 1px solid #f59e0b; }
+.weather-rain-badge { background: rgba(29, 78, 216, 0.9); color: #dbeafe; border: 1px solid #60a5fa; }
+.weather-sun-badge { background: rgba(194, 65, 12, 0.9); color: #ffedd5; border: 1px solid #fb923c; }
+.terrain-electric-badge {
+    background: linear-gradient(135deg, rgba(161, 98, 7, 0.95), rgba(202, 138, 4, 0.95));
+    color: #fef08a;
+    border: 1px solid #fde047;
+    box-shadow: 0 0 12px rgba(250, 204, 21, 0.55);
+}
+.terrain-grassy-badge {
+    background: linear-gradient(135deg, rgba(21, 128, 61, 0.95), rgba(22, 163, 74, 0.95));
+    color: #dcfce7;
+    border: 1px solid #86efac;
+    box-shadow: 0 0 12px rgba(74, 222, 128, 0.55);
+}
+.terrain-psychic-badge {
+    background: linear-gradient(135deg, rgba(157, 23, 77, 0.95), rgba(190, 24, 93, 0.95));
+    color: #fce7f3;
+    border: 1px solid #f9a8d4;
+    box-shadow: 0 0 12px rgba(244, 114, 182, 0.55);
+}
+.trick-room-badge {
+    background: linear-gradient(135deg, rgba(107, 33, 168, 0.95), rgba(147, 51, 234, 0.95));
+    color: #f3e8ff;
+    border: 1px solid #e879f9;
+    box-shadow: 0 0 14px rgba(192, 132, 252, 0.7);
+    animation: badge-pulse-tr 1.6s ease-in-out infinite alternate;
+}
+
+@keyframes badge-pulse-tr {
+    from { box-shadow: 0 0 8px rgba(192, 132, 252, 0.5); }
+    to { box-shadow: 0 0 18px rgba(232, 121, 249, 0.95); }
+}
+
+.hazard-badge { background: rgba(30, 41, 59, 0.92); color: #fda4af; border: 1px solid #f43f5e; }
+
+.sprite-container {
+    position: absolute;
+    display: flex;
+    align-items: flex-end;
+    gap: 18px;
+}
+
+.pokemon-slot {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.enemy-pos { top: 68px; right: 75px; }
+.player-pos { bottom: 22px; left: 75px; }
+
+.battle-viewport.double-mode .enemy-pos { top: 64px; right: 32px; gap: 14px; }
+.battle-viewport.double-mode .player-pos { bottom: 20px; left: 32px; gap: 14px; }
+.battle-viewport.double-mode .battle-sprite { width: 120px; height: 120px; }
+.battle-viewport.double-mode .platform { width: 145px; height: 36px; }
+
+.battle-sprite {
+    width: 155px;
+    height: 155px;
+    object-fit: contain;
+    z-index: 5;
+    filter: drop-shadow(0 12px 10px rgba(0,0,0,0.6));
+    transition: transform 0.15s ease-out;
+}
+
+/* Efeito visual de Pokémon Teralizado */
+.battle-sprite.terastallized {
+    filter: drop-shadow(0 0 14px #e879f9) drop-shadow(0 0 6px #38bdf8) saturate(1.35) brightness(1.1);
+}
+
+.tera-crown-tag {
+    position: absolute;
+    top: -12px;
+    z-index: 12;
+    font-size: 10px;
+    font-weight: 900;
+    padding: 2px 8px;
+    border-radius: 999px;
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    box-shadow: 0 0 12px rgba(232, 121, 249, 0.8);
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+    pointer-events: none;
+    letter-spacing: 0.4px;
+}
+
+.platform {
+    width: 180px;
+    height: 44px;
+    background: radial-gradient(ellipse at center, rgba(0,0,0,0.5) 0%, transparent 75%);
+    border-radius: 50%;
+    position: absolute;
+    bottom: -8px;
+    z-index: 2;
+}
+
+/* Animações de Combate */
+.atk-phys-p { transform: translate(55px, -35px) scale(1.15) !important; }
+.atk-phys-e { transform: translate(-55px, 35px) scale(1.15) !important; }
+
+@keyframes shake-hit {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-12px); }
+    40% { transform: translateX(12px); }
+    60% { transform: translateX(-8px); }
+    80% { transform: translateX(8px); }
+}
+
+.shake { animation: shake-hit 0.35s ease; }
+.hit { filter: brightness(2.5) saturate(2) drop-shadow(0 0 15px white) !important; }
+
+.vfx-element {
+    position: absolute;
+    pointer-events: none;
+    z-index: 20;
+    border-radius: 50%;
+}
+
+@keyframes vfx-burst {
+    0% { transform: scale(0.1); opacity: 1; }
+    100% { transform: scale(2.4); opacity: 0; }
+}
+
+/* Status Boxes & Badges de Buff/Nerf */
+.status-box {
+    position: absolute;
+    width: 300px;
+    background: rgba(12, 17, 29, 0.92);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 14px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    z-index: 15;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.6);
+}
+
+.status-box.double-status {
+    width: 265px;
+    padding: 7px 10px;
+    gap: 8px;
+}
+
+.status-box.active-turn-box {
+    border: 2px solid #facc15;
+    box-shadow: 0 0 18px rgba(250, 204, 21, 0.45);
+}
+
+.status-enemy { top: 42px; left: 22px; }
+.status-enemy-2 { top: 142px; left: 22px; }
+
+.status-player { bottom: 25px; right: 22px; }
+.status-player-2 { bottom: 125px; right: 22px; }
+
+.status-avatar {
+    width: 46px;
+    height: 46px;
+    border-radius: 10px;
+    background: #1e293b;
+    border: 1px solid var(--accent);
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.status-box.double-status .status-avatar {
+    width: 36px;
+    height: 36px;
+}
+
+.hp-bar-bg {
+    width: 100%;
+    height: 9px;
+    background: #1e293b;
+    border-radius: 5px;
+    margin: 5px 0;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.08);
+}
+
+.hp-bar {
+    height: 100%;
+    transition: width 0.5s ease, background-color 0.3s;
+}
+
+.speed-tag {
+    font-size: 10px;
+    color: var(--gold);
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+}
+
+.ability-tag {
+    font-size: 10px;
+    color: #93c5fd;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    margin-left: 6px;
+}
+
+.stat-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 5px;
+}
+
+.stat-badge {
+    font-size: 9px;
+    font-weight: 800;
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-family: 'JetBrains Mono', monospace;
+}
+
+.stat-buff { background: rgba(16, 185, 129, 0.25); color: #34d399; border: 1px solid rgba(52, 211, 153, 0.4); }
+.stat-nerf { background: rgba(239, 68, 68, 0.25); color: #f87171; border: 1px solid rgba(248, 113, 113, 0.4); }
+.stat-seed { background: rgba(132, 204, 22, 0.25); color: #a3e635; border: 1px solid rgba(163, 230, 53, 0.4); }
+
+/* Dashboard Inferior */
+.battle-dashboard {
+    display: grid;
+    grid-template-columns: 1fr 1.25fr;
+    gap: 18px;
+    padding: 18px;
+    background: #0a0e17;
+}
+
+.log-panel, .control-panel {
+    background: #111827;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+}
+
+.panel-header {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 6px;
+}
+
+.panel-header-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 6px;
+}
+
+/* Botão Terastallize */
+.btn-tera {
+    background: linear-gradient(135deg, #9333ea, #ec4899, #06b6d4);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    padding: 5px 11px;
+    border-radius: 8px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 0.6px;
+    cursor: pointer;
+    box-shadow: 0 0 12px rgba(236, 72, 153, 0.45);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-tera:hover:not(:disabled) {
+    transform: scale(1.04);
+    box-shadow: 0 0 18px rgba(236, 72, 153, 0.8);
+}
+
+.btn-tera.armed {
+    background: linear-gradient(135deg, #facc15, #f97316);
+    color: #0f172a;
+    border-color: #fff;
+    box-shadow: 0 0 18px rgba(250, 204, 21, 0.9);
+}
+
+.btn-tera:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+/* Barra de seleção de alvo em Batalha Dupla */
+.double-target-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: rgba(15, 23, 42, 0.9);
+    border: 1px solid rgba(59, 130, 246, 0.35);
+    padding: 6px 10px;
+    border-radius: 10px;
+    margin-bottom: 8px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.target-btn-group {
+    display: flex;
+    gap: 6px;
+}
+
+.btn-target {
+    background: #1e293b;
+    color: #e2e8f0;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    padding: 4px 10px;
+    border-radius: 7px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-target.selected {
+    background: var(--danger);
+    color: #fff;
+    border-color: #fca5a5;
+}
+
+.log-content {
+    height: 155px;
+    overflow-y: auto;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    line-height: 1.5;
+    color: #cbd5e1;
+}
+
+.moves-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.switch-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    max-height: 140px;
+    overflow-y: auto;
+}
+
+.btn {
+    border: none;
+    border-radius: 11px;
+    padding: 11px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    cursor: pointer;
+    color: white;
+    font-size: 13px;
+    transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+    transform: none !important;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--accent), #2563eb);
+    box-shadow: 0 4px 15px var(--accent-glow);
+    padding: 14px 36px;
+    font-size: 15px;
+}
+
+.btn-move {
+    background: #1e293b;
+    border: 1px solid rgba(255,255,255,0.08);
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+}
+
+.btn-move:hover:not(:disabled) {
+    background: #2d3748;
+    border-color: var(--accent);
+    transform: translateY(-2px);
+}
+
+.btn-move.status { border-left: 4px solid #a855f7; }
+.btn-move.phys { border-left: 4px solid var(--danger); }
+.btn-move.spec { border-left: 4px solid var(--accent); }
+
+.btn-switch {
+    background: #334155;
+    margin-top: 10px;
+    width: 100%;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.btn-switch:hover:not(:disabled) {
+    background: #475569;
+}
+
+.btn-back {
+    background: var(--danger);
+    margin-top: 10px;
+    width: 100%;
+}
+
+/* Rodapé fixo na base da tela para fácil acesso no mobile */
+.footer-actions {
+    position: sticky;
+    bottom: 0;
+    z-index: 30;
+    text-align: center;
+    margin-top: 16px;
+    padding: 12px 0 4px 0;
+    background: linear-gradient(180deg, rgba(13, 17, 26, 0) 0%, rgba(13, 17, 26, 0.96) 35%);
+    backdrop-filter: blur(6px);
+}
+
+/* Modal para Recompensas do Boss Rush e Battle Factory */
+.mode-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(5, 8, 15, 0.85);
+    backdrop-filter: blur(8px);
+    z-index: 999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.mode-modal-box {
+    background: #111827;
+    border: 2px solid var(--accent);
+    border-radius: 20px;
+    padding: 26px;
+    max-width: 520px;
+    width: 100%;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9);
+    text-align: center;
+}
+
+.mode-modal-title {
+    margin: 0 0 8px 0;
+    color: var(--gold);
+    font-size: 1.25rem;
+    font-weight: 900;
+}
+
+.mode-modal-desc {
+    color: #cbd5e1;
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+.mode-modal-body {
+    max-height: 330px;
+    overflow-y: auto;
+    text-align: left;
+}
+
+@media (max-width: 780px) {
+    body { padding: 8px; }
+    .screen { padding: 48px 14px 20px 14px; }
+    .main-title { font-size: 1.75rem; }
+
+    /* Grids responsivos no mobile */
+    #trainer-grid { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    #poke-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    #opponent-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+
+    #trainer-grid .option-card,
+    #poke-grid .option-card,
+    #opponent-grid .option-card { padding: 12px 8px; }
+
+    #trainer-grid .option-card img { width: 62px; height: 62px; }
+
+    /* Arena de batalha compacta para mobile */
+    .battle-viewport { height: 330px; }
+    .battle-dashboard { grid-template-columns: 1fr; padding: 12px; gap: 12px; }
+    .enemy-pos { top: 56px; right: 15px; }
+    .player-pos { bottom: 16px; left: 15px; }
+    .battle-sprite { width: 118px; height: 118px; }
+    .platform { width: 140px; height: 34px; }
+
+    .battle-viewport.double-mode .enemy-pos { top: 54px; right: 10px; gap: 8px; }
+    .battle-viewport.double-mode .player-pos { bottom: 14px; left: 10px; gap: 8px; }
+    .battle-viewport.double-mode .battle-sprite { width: 92px; height: 92px; }
+    .battle-viewport.double-mode .platform { width: 110px; height: 28px; }
+
+    .status-box { width: 205px; padding: 7px 10px; gap: 8px; }
+    .status-box.double-status { width: 185px; padding: 6px 8px; gap: 6px; }
+    .status-avatar { width: 36px; height: 36px; }
+    .status-box.double-status .status-avatar { width: 28px; height: 28px; }
+    .status-enemy { top: 38px; left: 10px; }
+    .status-enemy-2 { top: 124px; left: 10px; }
+    .status-player { bottom: 16px; right: 10px; }
+    .status-player-2 { bottom: 102px; right: 10px; }
+}

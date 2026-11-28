@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pokémon Showdown Ultimate Arena</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div id="game-wrapper">
+    <!-- Botão flutuante global para pausar/retomar a música de fundo -->
+    <button id="music-toggle-btn" class="music-toggle-btn" onclick="toggleMusic()" title="Pausar ou Tocar Música">
+        🔊 Música: ON
+    </button>
+
+    <div id="trainer-screen" class="screen active-screen">
+        <div class="header-box">
+            <h1 class="main-title">POKÉMON <span class="accent">ULTIMATE</span> ARENA</h1>
+            <p class="subtitle">ESCOLHA SEU TREINADOR PARA INICIAR</p>
+        </div>
+        <div class="grid-container" id="trainer-grid"></div>
+    </div>
+
+    <div id="poke-screen" class="screen">
+        <div class="header-box">
+            <h2 id="builder-title">MONTE SUA EQUIPE (0/6)</h2>
+            <p class="subtitle">ESCOLHA SEUS POKÉMON, SEUS ITENS E SEU TERA TYPE</p>
+            <div class="search-bar-wrapper">
+                <input type="text" id="poke-search" class="poke-search-input" placeholder="🔍 Filtrar por nome, tipo (ex: Dragon) ou habilidade..." oninput="filterPokedex()">
+            </div>
+        </div>
+        <div class="grid-container" id="poke-grid"></div>
+        <div class="footer-actions">
+            <button id="next-btn" class="btn btn-primary" onclick="showOpponentScreen()" disabled>PRÓXIMO PASSO ➔</button>
+        </div>
+    </div>
+
+    <div id="opponent-screen" class="screen">
+        <div class="header-box">
+            <h2>ESCOLHA SEU DESAFIO</h2>
+            <p class="subtitle">ENFRENTE MESTRES CLÁSSICOS OU MODOS ESPECIAIS</p>
+            <!-- Seletor de formato (1v1 ou 2v2 apenas para Treinadores) -->
+            <div class="format-selector-box">
+                <span class="format-label">FORMATO (TREINADORES):</span>
+                <button id="format-single-btn" class="btn-format active" onclick="setBattleFormat('single')">⚔️ SINGLE (1v1)</button>
+                <button id="format-double-btn" class="btn-format" onclick="setBattleFormat('double')">👥 DOUBLE (2v2)</button>
+            </div>
+        </div>
+        <div class="grid-container" id="opponent-grid"></div>
+    </div>
+
+    <div id="battle-screen" class="screen">
+        <div class="battle-viewport">
+            <div class="field-overlay"></div>
+            
+            <div id="enemy-ui-anchor"></div>
+            <div class="sprite-container enemy-pos" id="enemy-sprites-wrap">
+                <div class="pokemon-slot" id="enemy-slot-0">
+                    <div class="platform enemy-plat"></div>
+                    <img id="enemy-poke-img" class="battle-sprite" src="" alt="Inimigo">
+                </div>
+                <div class="pokemon-slot double-slot" id="enemy-slot-1" style="display:none;">
+                    <div class="platform enemy-plat"></div>
+                    <img id="enemy-poke-img-2" class="battle-sprite" src="" alt="Inimigo 2">
+                </div>
+            </div>
+
+            <div id="player-ui-anchor"></div>
+            <div class="sprite-container player-pos" id="player-sprites-wrap">
+                <div class="pokemon-slot" id="player-slot-0">
+                    <div class="platform player-plat"></div>
+                    <img id="player-poke-img" class="battle-sprite" src="" alt="Jogador">
+                </div>
+                <div class="pokemon-slot double-slot" id="player-slot-1" style="display:none;">
+                    <div class="platform player-plat"></div>
+                    <img id="player-poke-img-2" class="battle-sprite" src="" alt="Jogador 2">
+                </div>
+            </div>
+        </div>
+
+        <div class="battle-dashboard">
+            <div class="log-panel">
+                <div class="panel-header">REGISTRO DE COMBATE</div>
+                <div id="log" class="log-content"></div>
+            </div>
+
+            <div class="control-panel">
+                <div id="move-panel">
+                    <div class="panel-header-flex">
+                        <span id="move-panel-title">SELECIONE UM GOLPE</span>
+                        <button id="tera-btn" class="btn-tera" onclick="toggleTerastallize()" title="Ativar Teralização neste turno">
+                            💎 TERASTALLIZE
+                        </button>
+                    </div>
+                    <div id="double-target-bar" class="double-target-bar" style="display:none;"></div>
+                    <div id="move-controls" class="moves-grid"></div>
+                    <button class="btn btn-switch" onclick="toggleSwitchMenu(true)">🔄 TROCAR POKÉMON</button>
+                </div>
+
+                <div id="switch-panel" style="display:none;">
+                    <div class="panel-header" id="switch-panel-title">ESCOLHA O SUBSTITUTO</div>
+                    <div id="switch-controls" class="switch-grid"></div>
+                    <button class="btn btn-back" onclick="toggleSwitchMenu(false)">⬅ VOLTAR AOS GOLPES</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal interativo para recompensas do Boss Rush e Draft da Battle Factory -->
+    <div id="mode-modal" class="mode-modal" style="display:none;">
+        <div class="mode-modal-box">
+            <h3 id="mode-modal-title" class="mode-modal-title">RECOMPENSA</h3>
+            <p id="mode-modal-desc" class="mode-modal-desc"></p>
+            <div id="mode-modal-body" class="mode-modal-body"></div>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
